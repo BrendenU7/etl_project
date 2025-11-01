@@ -1,12 +1,12 @@
-# 🚗 Electric Vehicle ETL Pipeline
+# Electric Vehicle ETL Pipeline
 
-This project is a simple **ETL (Extract – Transform – Load)** pipeline built with **Python, Pandas, and SQLite**.
+This project is a simple ETL (Extract – Transform – Load)** pipeline built with **Python, Pandas, and SQLite**.
 
 It takes raw Electric Vehicle population data (CSV), cleans it, and loads it into a database (`database.db`) so you can query it with SQL.
 
 ---
 
-## ✅ Project Structure
+## Project Structure
 
 ```
 etl_project/
@@ -14,14 +14,13 @@ etl_project/
 │   └── Electric_Vehicle_Population_Data.csv   # Raw dataset
 ├── database.db                                # Created after running ETL
 ├── etl.py                                     # Main ETL script
-├── processed/                                 # (Optional) cleaned files
 ├── .venv/                                     # Virtual environment (name may differ)
 └── README.md
 ```
 
 ---
 
-## ✅ What This Project Does
+##  What This Project Does
 
 | Step        | Description |
 |-------------|-------------|
@@ -31,7 +30,7 @@ etl_project/
 
 ---
 
-## ✅ How to Run
+##  How to Run
 
 ### 1) Open Terminal in Project Folder
 ```powershell
@@ -57,7 +56,7 @@ After it runs, you should see a file named **`database.db`** in the project fold
 
 ---
 
-## ✅ View the Database in VS Code
+##  View the Database in VS Code
 
 1. Install the **SQLite** extension (e.g., “SQLite” by alexcvzz or “SQLite Viewer”).  
 2. Right‑click `database.db` → **Open Database**.  
@@ -73,7 +72,7 @@ LIMIT 10;
 
 ---
 
-## ✅ Common Tips
+##  Common Tips
 
 - If the script can’t find your file, check the path and spelling:
   ```powershell
@@ -84,7 +83,7 @@ LIMIT 10;
 
 ---
 
-## ✅ Tech Used
+##  Tech Used
 
 - **Python** — main language  
 - **Pandas** — reading and cleaning CSV data  
@@ -93,7 +92,7 @@ LIMIT 10;
 
 ---
 
-## ✅ Next Ideas
+##  Next Ideas
 
 - Filter by make (e.g., only Tesla).
 - Export cleaned data to **Parquet** or **Excel**.
@@ -103,6 +102,6 @@ LIMIT 10;
 
 ---
 
-## ✍️ Author
+##  Author
 
-Built by **Brenden** (with ChatGPT’s help 😊) for learning data engineering basics.
+Built by **Brenden**  learning data engineering basics.

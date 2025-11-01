@@ -1,4 +1,4 @@
-﻿import os, sys, sqlite3
+import os, sys, sqlite3
 import pandas as pd
 
 DB_FILE = "database.db"
@@ -14,6 +14,7 @@ def extract(csv_path: str) -> pd.DataFrame:
 
 def transform(df: pd.DataFrame) -> pd.DataFrame:
     print("✅ Transforming (light clean) ...")
+    # Keep common EV columns if present
     keep_cols = [
         "VIN (1-10)","County","City","State","Postal Code",
         "Model Year","Make","Model",
@@ -27,18 +28,22 @@ def transform(df: pd.DataFrame) -> pd.DataFrame:
     if existing:
         df = df[existing].copy()
 
+    # snake_case columns
     df.columns = (df.columns.str.strip().str.lower()
                   .str.replace(" ", "_").str.replace("(", "", regex=False)
                   .str.replace(")", "", regex=False).str.replace("-", "_"))
 
+    # numeric coercions where it makes sense
     for col in ["model_year","electric_range","base_msrp","postal_code",
                 "legislative_district","dol_vehicle_id","2020_census_tract"]:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce")
 
+    # trim strings
     for col in df.select_dtypes(include="object").columns:
         df[col] = df[col].astype(str).str.strip()
 
+    # drop empties + dups
     df = df.dropna(how="all")
     if "vin_1_10" in df.columns:
         df = df.drop_duplicates(subset=["vin_1_10"])
@@ -64,7 +69,7 @@ def load(df: pd.DataFrame, db_path: str):
 
 def main():
     if len(sys.argv) < 2:
-        raise SystemExit("Usage: python etl.py <path_to_EV_csv>")
+        raise SystemExit("Usage: python etl.py <path_to_your_EV_csv>")
     csv_path = sys.argv[1]
     db_path = os.path.join(os.getcwd(), DB_FILE)
 
